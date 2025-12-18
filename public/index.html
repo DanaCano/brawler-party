@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brawler Party – by Dana Cano Rodriguez 👑 </title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>👊 Brawler Party</h1>
+
+    <div class="brand">
+      <img class="logo" src="/assets/logo.svg" alt="Brawler Party logo" />
+    </div>
+
+
+    <section id="join">
+      <h2>Create/Enter room</h2>
+      <div class="grid">
+        <label>Room code
+          <input id="room" placeholder="TEAM" maxlength="12" />
+        </label>
+        <label>Your name (if the roster is locked, one will be assigned)
+          <input id="name" placeholder="Dana" maxlength="16" />
+        </label>
+        <label>Color
+          <input id="color" type="color" value="#3b82f6" />
+        </label>
+        <label>Hat (emoji)
+          <input id="hat" placeholder="🎩" value="🎩" />
+        </label>
+      </div>
+      <button id="btn-join">Enter</button>
+      <p class="help">Max. 4 players. The first one is the 👑 host.</p>
+    </section>
+
+    <section id="lobby" class="hidden">
+      <h2>Lobby – Lounge <span id="roomLabel"></span></h2>
+      <div id="players" class="players"></div>
+      <div id="hostControls" class="hidden">
+        <button id="btn-start">Start game</button>
+        <p class="help">The winner is whoever gets 3 KOs.</p>
+      </div>
+    </section>
+
+    <section id="game" class="hidden">
+      <canvas id="cv" width="900" height="520"></canvas>
+      <div class="controls">
+        <p class="help">Controls: <strong>WASD</strong> / arrow keys to move, <strong>Space</strong> to hit.</p>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <h2>🏆 ¡Tenemos ganador ! </h2>
+      <div id="scoreboard"></div>
+      <div id="hostControls2" class="hidden">
+        <button id="btn-restart">Return to lobby</button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footerRow">
+        <span>Made with keyboard ❤️ by <strong>Dana Cano Rodriguez</strong></span>
+        <button id="btn-audio" class="audioBtn" type="button" aria-label="Audio">🔊 Audio</button>
+        <label class="volWrap" aria-label="Volumen"><span class="volIcon">🔉</span><input id="vol" class="vol" type="range" min="0" max="100" value="35" /></label>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
